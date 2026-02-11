@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 All Courses</h1>
+        
+        <div class="header-actions">
+            <a href="/" class="btn">← Back to Home</a>
+            <a href="/courses/new" class="btn btn-primary">+ Create New Course</a>
+        </div>
+
+        {% if courses %}
+            <div class="courses-grid">
+                {% for course in courses %}
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>{{ course.title }}</h3>
+                        {% if course.isActive %}
+                            <span class="badge active">Active</span>
+                        {% else %}
+                            <span class="badge inactive">Inactive</span>
+                        {% endif %}
+                    </div>
+                    
+                    <p class="description">{{ course.description }}</p>
+                    
+                    <div class="course-details">
+                        <div class="detail-item">
+                            <span class="label">👤 Author:</span>
+                            <span class="value">{{ course.author }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">💰 Price:</span>
+                            <span class="value">${{ "%.2f"|format(course.price) }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">🏷️ Discount:</span>
+                            <span class="value">{{ course.discount }}%</span>
+                        </div>
+                        {% if course.discount > 0 %}
+                        <div class="detail-item">
+                            <span class="label">✨ Final Price:</span>
+                            <span class="value final-price">${{ "%.2f"|format(course.price - (course.price * course.discount / 100)) }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="actions">
+                        <a href="/courses/edit/{{ course.id }}" class="btn btn-small">✏️ Edit</a>
+                        <a href="/courses/delete/{{ course.id }}" 
+                           class="btn btn-small btn-danger"
+                           onclick="return confirm('Are you sure you want to delete {{ course.title }}?')">
+                           🗑️ Delete
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="summary">
+                <p>Total Courses: <strong>{{ courses|length }}</strong></p>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h2>No Courses Yet</h2>
+                <p>Create your first course to get started!</p>
+                <a href="/courses/new" class="btn btn-primary btn-large">+ Create First Course</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

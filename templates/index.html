@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course API - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Course Management System</h1>
+        <p class="subtitle">A simple REST API and Web Interface for managing courses</p>
+        
+        <div class="card">
+            <h2>🚀 Quick Start</h2>
+            <div class="links">
+                <a href="/courses" class="btn btn-large">View All Courses</a>
+                <a href="/courses/new" class="btn btn-primary btn-large">+ Create New Course</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📡 API Endpoints</h2>
+            <p>Use these endpoints with Postman or any API client:</p>
+            <table class="api-table">
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="method get">GET</span></td>
+                        <td>/api/courses</td>
+                        <td>Get all courses</td>
+                    </tr>
+                    <tr>
+                        <td><span class="method post">POST</span></td>
+                        <td>/api/courses</td>
+                        <td>Create new course</td>
+                    </tr>
+                    <tr>
+                        <td><span class="method get">GET</span></td>
+                        <td>/api/courses/&lt;id&gt;</td>
+                        <td>Get one course</td>
+                    </tr>
+                    <tr>
+                        <td><span class="method put">PUT</span></td>
+                        <td>/api/courses/&lt;id&gt;</td>
+                        <td>Update course</td>
+                    </tr>
+                    <tr>
+                        <td><span class="method delete">DELETE</span></td>
+                        <td>/api/courses/&lt;id&gt;</td>
+                        <td>Delete course</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>💡 Features</h2>
+            <ul class="feature-list">
+                <li>✅ Create, Read, Update, Delete courses</li>
+                <li>✅ Web interface for easy management</li>
+                <li>✅ RESTful API for integration</li>
+                <li>✅ SQLite database</li>
+                <li>✅ Beautiful, responsive design</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Development APIs with CRUD operations on course with 
+- title
+- description
+- isActive
+- author
+- price
+- discount
+
